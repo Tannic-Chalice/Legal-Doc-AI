@@ -2,6 +2,24 @@
    modules.css  — LexAI New Modules Styles
    Tab system, Notice Triage, Contract Risk, Precedent Radar
 ═══════════════════════════════════════════════════════ */
+.summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.summary-card h4,
+.summary-card h3 {
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.summary-card p {
+    line-height: 1.7;
+    color: var(--text-2);
+}
 
 /* ── Tab bar ── */
 .tab-bar {

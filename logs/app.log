@@ -1219,3 +1219,187 @@ ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
 2026-06-21 14:06:04,583 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:06:04] "GET /static/style.css HTTP/1.1" 200 -
 2026-06-21 14:06:04,585 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:06:04] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
 2026-06-21 14:06:04,586 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:06:04] "[36mGET /static/modules.js HTTP/1.1[0m" 304 -
+2026-06-21 14:45:55,360 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:55] "GET / HTTP/1.1" 200 -
+2026-06-21 14:45:55,451 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:55] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:45:55,452 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:55] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 14:45:55,456 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:55] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 14:45:55,459 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:55] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 14:45:58,828 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:58] "GET /sample/corporate HTTP/1.1" 200 -
+2026-06-21 14:45:59,541 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:45:59,546 [INFO] __main__ — Detected language: English (en) conf=1.00
+2026-06-21 14:45:59,555 [WARNING] model.explain — LIME failed (No module named 'lime'), using TF-IDF fallback
+2026-06-21 14:45:59,739 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:45:59] "POST /classify HTTP/1.1" 200 -
+2026-06-21 14:46:11,994 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:46:11] "[33mGET /sample/undefined HTTP/1.1[0m" 404 -
+2026-06-21 14:46:12,672 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:46:12,714 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:46:12] "POST /contract_risk HTTP/1.1" 200 -
+2026-06-21 14:48:07,781 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:48:07] "[33mGET /sample/undefined HTTP/1.1[0m" 404 -
+2026-06-21 14:48:08,453 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:49:22,283 [INFO] numexpr.utils — Note: NumExpr detected 16 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2026-06-21 14:49:22,283 [INFO] numexpr.utils — NumExpr defaulting to 8 threads.
+2026-06-21 14:49:34,249 [WARNING] tensorflow — From C:\Users\anike\anaconda3\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-06-21 14:49:36,529 [INFO] sentence_transformers.SentenceTransformer — Use pytorch device_name: cpu
+2026-06-21 14:49:36,529 [INFO] sentence_transformers.SentenceTransformer — Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-06-21 14:49:46,477 [INFO] modules.precedent_radar — Loaded sentence-transformers encoder
+2026-06-21 14:49:46,761 [INFO] faiss.loader — Loading faiss with AVX2 support.
+2026-06-21 14:49:46,762 [INFO] faiss.loader — Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-06-21 14:49:46,762 [INFO] faiss.loader — Loading faiss.
+2026-06-21 14:49:47,110 [INFO] faiss.loader — Successfully loaded faiss.
+2026-06-21 14:49:47,163 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:49:47] "POST /precedents HTTP/1.1" 200 -
+2026-06-21 14:52:50,989 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:50] "GET / HTTP/1.1" 200 -
+2026-06-21 14:52:51,146 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:51] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 14:52:51,154 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:51] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:52:51,156 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:51] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
+2026-06-21 14:52:51,161 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:51] "[36mGET /static/modules.js HTTP/1.1[0m" 304 -
+2026-06-21 14:52:54,255 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:54] "GET / HTTP/1.1" 200 -
+2026-06-21 14:52:54,325 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:54] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 14:52:54,326 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:54] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:52:54,327 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:54] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 14:52:54,335 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:54] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 14:52:58,456 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:58] "GET /sample/corporate HTTP/1.1" 200 -
+2026-06-21 14:52:58,979 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:52:58,982 [INFO] __main__ — Detected language: English (en) conf=1.00
+2026-06-21 14:52:58,989 [WARNING] model.explain — LIME failed (No module named 'lime'), using TF-IDF fallback
+2026-06-21 14:52:59,082 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:52:59] "POST /classify HTTP/1.1" 200 -
+2026-06-21 14:53:08,075 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:53:08] "GET /sample/family HTTP/1.1" 200 -
+2026-06-21 14:53:08,559 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:53:08,561 [INFO] __main__ — Detected language: English (en) conf=1.00
+2026-06-21 14:53:08,563 [WARNING] model.explain — LIME failed (No module named 'lime'), using TF-IDF fallback
+2026-06-21 14:53:08,572 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:53:08] "POST /classify HTTP/1.1" 200 -
+2026-06-21 14:55:12,388 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:55:12] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 14:55:12,392 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:55:12] "[36mGET /static/modules.css HTTP/1.1[0m" 304 -
+2026-06-21 14:55:12,416 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:55:12] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 14:58:22,476 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "GET / HTTP/1.1" 200 -
+2026-06-21 14:58:22,613 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 14:58:22,685 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 14:58:22,685 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:58:22,687 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 14:58:22,696 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:22] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 14:58:26,154 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "GET / HTTP/1.1" 200 -
+2026-06-21 14:58:26,191 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 14:58:26,202 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:58:26,203 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 14:58:26,216 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 14:58:26,221 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:26] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 14:58:29,469 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:29] "GET /sample/constitutional HTTP/1.1" 200 -
+2026-06-21 14:58:30,007 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 14:58:30,009 [INFO] __main__ — Detected language: English (en) conf=1.00
+2026-06-21 14:58:30,017 [WARNING] model.explain — LIME failed (No module named 'lime'), using TF-IDF fallback
+2026-06-21 14:58:30,094 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:58:30] "POST /classify HTTP/1.1" 200 -
+2026-06-21 14:59:46,453 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "GET / HTTP/1.1" 200 -
+2026-06-21 14:59:46,521 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 14:59:46,525 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 14:59:46,526 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 14:59:46,534 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 14:59:46,542 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 14:59:46] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:00:06,814 [INFO] __main__ — Loading LegalClassifier…
+2026-06-21 15:00:06,815 [INFO] model.predict — No saved model found — using keyword heuristic classifier
+2026-06-21 15:00:06,815 [INFO] __main__ — Classifier ready.
+2026-06-21 15:00:06,820 [INFO] __main__ — Starting LexAI on port 5000 (debug=False)
+2026-06-21 15:00:06,897 [INFO] werkzeug — [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.34:5000
+2026-06-21 15:00:06,898 [INFO] werkzeug — [33mPress CTRL+C to quit[0m
+2026-06-21 15:00:10,141 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:10] "GET / HTTP/1.1" 200 -
+2026-06-21 15:00:10,418 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:10] "[36mGET /static/modules.css HTTP/1.1[0m" 304 -
+2026-06-21 15:00:10,423 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:10] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 15:00:10,425 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:10] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
+2026-06-21 15:00:10,429 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:10] "[36mGET /static/modules.js HTTP/1.1[0m" 304 -
+2026-06-21 15:00:12,956 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:12] "GET /sample/constitutional HTTP/1.1" 200 -
+2026-06-21 15:00:13,453 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 15:00:13,454 [INFO] __main__ — Detected language: English (en) conf=1.00
+2026-06-21 15:00:13,455 [WARNING] model.explain — LIME failed (No module named 'lime'), using TF-IDF fallback
+2026-06-21 15:00:13,470 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:13] "POST /classify HTTP/1.1" 200 -
+2026-06-21 15:00:22,692 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:22] "[33mGET /sample/undefined HTTP/1.1[0m" 404 -
+2026-06-21 15:00:23,313 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 15:00:23,321 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:00:23] "POST /contract_risk HTTP/1.1" 200 -
+2026-06-21 15:01:46,431 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:01:46] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 15:01:46,431 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:01:46] "[36mGET /static/modules.css HTTP/1.1[0m" 304 -
+2026-06-21 15:01:46,467 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:01:46] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:03:21,775 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:21] "[33mGET /sample/undefined HTTP/1.1[0m" 404 -
+2026-06-21 15:03:22,259 [WARNING] utils.language_detector — langdetect error: No module named 'langdetect', defaulting to English
+2026-06-21 15:03:48,427 [INFO] __main__ — Loading LegalClassifier…
+2026-06-21 15:03:48,427 [INFO] model.predict — No saved model found — using keyword heuristic classifier
+2026-06-21 15:03:48,427 [INFO] __main__ — Classifier ready.
+2026-06-21 15:03:48,432 [INFO] __main__ — Starting LexAI on port 5000 (debug=False)
+2026-06-21 15:03:48,487 [INFO] werkzeug — [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.34:5000
+2026-06-21 15:03:48,487 [INFO] werkzeug — [33mPress CTRL+C to quit[0m
+2026-06-21 15:03:51,054 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:51] "GET / HTTP/1.1" 200 -
+2026-06-21 15:03:52,364 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:52] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
+2026-06-21 15:03:52,393 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:52] "[36mGET /static/modules.css HTTP/1.1[0m" 304 -
+2026-06-21 15:03:52,413 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:52] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 15:03:52,416 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:52] "[36mGET /static/modules.js HTTP/1.1[0m" 304 -
+2026-06-21 15:03:54,113 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:54] "GET / HTTP/1.1" 200 -
+2026-06-21 15:03:54,463 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:54] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:03:54,469 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:54] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:03:54,469 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:54] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:03:54,485 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:54] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:03:58,196 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:03:58] "[33mGET /sample/undefined HTTP/1.1[0m" 404 -
+2026-06-21 15:04:18,013 [INFO] numexpr.utils — Note: NumExpr detected 16 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2026-06-21 15:04:18,013 [INFO] numexpr.utils — NumExpr defaulting to 8 threads.
+2026-06-21 15:04:27,227 [WARNING] tensorflow — From C:\Users\anike\anaconda3\Lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-06-21 15:04:27,661 [INFO] sentence_transformers.SentenceTransformer — Use pytorch device_name: cpu
+2026-06-21 15:04:27,661 [INFO] sentence_transformers.SentenceTransformer — Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-06-21 15:04:32,738 [INFO] modules.precedent_radar — Loaded sentence-transformers encoder
+2026-06-21 15:04:32,929 [INFO] faiss.loader — Loading faiss with AVX2 support.
+2026-06-21 15:04:32,945 [INFO] faiss.loader — Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-06-21 15:04:32,945 [INFO] faiss.loader — Loading faiss.
+2026-06-21 15:04:33,000 [INFO] faiss.loader — Successfully loaded faiss.
+2026-06-21 15:04:33,003 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:04:33] "POST /precedents HTTP/1.1" 200 -
+2026-06-21 15:05:46,599 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:05:46] "GET / HTTP/1.1" 200 -
+2026-06-21 15:05:46,644 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:05:46] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:05:46,645 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:05:46] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:05:46,646 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:05:46] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:05:46,649 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:05:46] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:06:38,637 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:06:38] "GET / HTTP/1.1" 200 -
+2026-06-21 15:06:38,682 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:06:38] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:06:38,683 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:06:38] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:06:38,683 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:06:38] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:06:38,685 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:06:38] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:08:07,017 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:07] "GET / HTTP/1.1" 200 -
+2026-06-21 15:08:07,135 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:07] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:08:07,137 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:07] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:08:07,139 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:07] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:08:07,141 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:07] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:08:12,494 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:12] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:08:21,499 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:21] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:08:22,257 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:08:22] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:09:07,750 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:07] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2026-06-21 15:09:07,751 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:07] "[36mGET /static/modules.css HTTP/1.1[0m" 304 -
+2026-06-21 15:09:07,774 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:07] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:09:09,552 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "GET / HTTP/1.1" 200 -
+2026-06-21 15:09:09,610 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:09:09,614 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:09:09,616 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:09:09,618 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:09:09,620 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:09] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:09:17,620 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:09:17] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:11:00,587 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:00] "GET / HTTP/1.1" 200 -
+2026-06-21 15:11:52,223 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "GET / HTTP/1.1" 200 -
+2026-06-21 15:11:52,293 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:11:52,306 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:11:52,307 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:11:52,308 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:11:52,311 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:52] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:11:55,718 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:11:55] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:12:06,036 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "GET / HTTP/1.1" 200 -
+2026-06-21 15:12:06,087 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:12:06,090 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:12:06,090 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:12:06,093 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:12:06,094 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:06] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:12:09,934 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:09] "POST /translate-selection HTTP/1.1" 200 -
+2026-06-21 15:12:19,604 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "GET / HTTP/1.1" 200 -
+2026-06-21 15:12:19,660 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-06-21 15:12:19,666 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "GET /static/modules.css HTTP/1.1" 200 -
+2026-06-21 15:12:19,670 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "GET /static/style.css HTTP/1.1" 200 -
+2026-06-21 15:12:19,673 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "GET /static/script.js HTTP/1.1" 200 -
+2026-06-21 15:12:19,675 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:19] "GET /static/modules.js HTTP/1.1" 200 -
+2026-06-21 15:12:23,278 [INFO] werkzeug — 127.0.0.1 - - [21/Jun/2026 15:12:23] "POST /translate-selection HTTP/1.1" 200 -

@@ -229,6 +229,31 @@ def _explain_clause(clause_text: str, classifier=None) -> List[Tuple[str, float]
     results.sort(key=lambda x: -x[1])
     return results[:8]
 
+def _plain_summary(
+    score,
+    verdict,
+    risk_summary,
+    top_risks
+):
+    critical = risk_summary.get("CRITICAL", 0)
+    high = risk_summary.get("HIGH_RISK", 0)
+
+    summary = (
+        f"This contract has an overall risk score of {score}/100. "
+        f"{critical} critical clause(s) and "
+        f"{high} high-risk clause(s) were identified. "
+        f"{verdict}. "
+    )
+
+    if top_risks:
+        summary += (
+            "Key concerns include: "
+            + ", ".join(top_risks[:3])
+            + "."
+        )
+
+    return summary
+
 
 # ─── Main entry point ─────────────────────────────────────────────────────────
 def score_contract(text: str, classifier=None) -> Dict[str, Any]:
@@ -282,6 +307,13 @@ def score_contract(text: str, classifier=None) -> Dict[str, Any]:
 
     for flag in asymmetry_flags[:2]:
         top_risks.append(f"[ASYMMETRY] {flag['issue']}")
+        
+    plain_summary = _plain_summary(
+    overall_score,
+    verdict,
+    risk_summary,
+    top_risks
+)
 
     return {
         "overall_score":   overall_score,
@@ -290,5 +322,5 @@ def score_contract(text: str, classifier=None) -> Dict[str, Any]:
         "risk_summary":    risk_summary,
         "clauses":         analysed_clauses,
         "asymmetry_flags": asymmetry_flags,
-        "top_risks":       top_risks[:8],
+        "top_risks":       top_risks[:8], "plain_summary": plain_summary,
     }

@@ -317,6 +317,13 @@ document.getElementById('contractBtn')?.addEventListener('click', async () => {
     }
     document.getElementById('riskScoreDisplay').textContent = score;
     document.getElementById('riskVerdict').textContent = r.verdict || '—';
+    const contractSummary =
+    document.getElementById('contractPlainSummary');
+
+if (contractSummary) {
+    contractSummary.textContent =
+        r.plain_summary || '';
+}
 
     // Stats
     const rs = r.risk_summary || {};
@@ -405,7 +412,16 @@ document.getElementById('radarBtn')?.addEventListener('click', async () => {
 
     // Strength banner
     document.getElementById('strScore').textContent  = r.strength_score + '%';
-    document.getElementById('strSummary').textContent = r.summary || '';
+    document.getElementById('strSummary').textContent =
+    r.summary || '';
+
+const radarSummary =
+    document.getElementById('radarPlainSummary');
+
+if (radarSummary) {
+    radarSummary.textContent =
+        r.plain_summary || '';
+}
 
     // Overruled warnings
     const overSec  = document.getElementById('overruledSection');

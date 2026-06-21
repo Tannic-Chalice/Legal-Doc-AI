@@ -34,6 +34,39 @@ LABEL2ID = {
 }
 ID2LABEL = {v: k for k, v in LABEL2ID.items()}
 
+def build_classification_summary(label, confidence):
+    confidence_pct = round(confidence * 100, 1)
+
+    descriptions = {
+        "Criminal":
+            "This document primarily concerns criminal law issues such as offences, arrests, prosecution, bail, or criminal proceedings.",
+
+        "Civil":
+            "This document primarily concerns civil law matters involving contracts, property disputes, damages, injunctions, or civil remedies.",
+
+        "Corporate":
+            "This document primarily concerns corporate or commercial law matters involving companies, shareholders, insolvency, governance, or business transactions.",
+
+        "Constitutional":
+            "This document primarily concerns constitutional issues involving fundamental rights, judicial review, constitutional validity, or government actions.",
+
+        "Family Law":
+            "This document primarily concerns family law issues such as marriage, divorce, custody, maintenance, succession, or guardianship."
+    }
+
+    reliability = (
+        "The classification is highly reliable."
+        if confidence_pct >= 85
+        else "The classification is reasonably reliable but should be reviewed."
+    )
+
+    return (
+        f"This document has been classified as {label} with "
+        f"{confidence_pct}% confidence. "
+        f"{descriptions.get(label, '')} "
+        f"{reliability}"
+    )
+
 # ─── Path to saved model ──────────────────────────────────────────────────────
 MODEL_DIR = Path("model/saved_model")
 
@@ -102,6 +135,9 @@ class KeywordClassifier:
             "label":      best_label,
             "confidence": scores[best_label],
             "all_scores": scores,
+            "plain_summary": build_classification_summary(
+            best_label,
+            scores[best_label] )
         }
 
 
@@ -156,10 +192,19 @@ class BERTClassifier:
             for i in range(len(probs))
         }
 
+        pred_label = self._id2label.get(
+            pred_idx,
+            f"Class_{pred_idx}"
+        )
+
         return {
-            "label":      self._id2label.get(pred_idx, f"Class_{pred_idx}"),
+            "label": pred_label,
             "confidence": float(probs[pred_idx]),
             "all_scores": all_scores,
+            "plain_summary": build_classification_summary(
+                pred_label,
+                float(probs[pred_idx])
+            )
         }
 
     def get_embeddings(self, text: str):

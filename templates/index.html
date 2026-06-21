@@ -148,11 +148,18 @@
             <div class="verdict-conf-wrap"><span class="verdict-conf-pct" id="verdictConf">—</span><span class="verdict-conf-txt">confidence</span></div>
             <div class="verdict-meta" id="verdictMeta"></div>
           </div>
-          <div class="card scores-card">
+            <div class="card scores-card">
             <h3 class="card-title"><span class="card-icon">📊</span> Category Scores</h3>
             <div id="scoresContainer" class="scores-container"></div>
           </div>
         </div>
+                  <div class="card summary-card">
+    <h3 class="card-title">
+        <span class="card-icon">📝</span>
+        Plain English Summary
+    </h3>
+    <p id="classificationPlainSummary"></p>
+</div>
         <div class="card text-card">
           <h3 class="card-title"><span class="card-icon">📝</span> Document with Highlights <span class="legend"><span class="leg-pos">■ Supports</span><span class="leg-neg">■ Opposes</span></span></h3>
           <div id="highlightedText" class="highlighted-text"></div>
@@ -313,6 +320,10 @@
           <div class="risk-meter-right">
             <div class="risk-verdict" id="riskVerdict">Analysing…</div>
             <div class="risk-stats" id="riskStats"></div>
+            <div class="summary-card">
+    <h4>📝 Plain English Summary</h4>
+    <p id="contractPlainSummary"></p>
+</div>
           </div>
         </div>
         <!-- Asymmetry Flags -->
@@ -377,6 +388,10 @@
           </div>
           <div class="str-summary" id="strSummary"></div>
         </div>
+        <div class="summary-card">
+    <h4>📝 Plain English Summary</h4>
+    <p id="radarPlainSummary"></p>
+</div>
         <!-- Overruled Warnings -->
         <div id="overruledSection" class="card module-card" style="display:none">
           <h3 class="card-title card-title-danger"><span class="card-icon">🚫</span> Overruled Precedent Warnings</h3>

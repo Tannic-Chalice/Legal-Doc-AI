@@ -278,6 +278,15 @@ function renderResult(r) {
   const translatedNote = r.was_translated
     ? `Translated from ${r.lang_name}` : `Language: ${r.lang_name}`;
   document.getElementById('verdictMeta').textContent = `${r.file_name} · ${translatedNote} · ${r.timestamp}`;
+  const summaryEl =
+    document.getElementById(
+        'classificationPlainSummary'
+    );
+
+if (summaryEl) {
+    summaryEl.textContent =
+        r.plain_summary || '';
+}
 
   // ── Score bars ──
   const scoresEl = document.getElementById('scoresContainer');

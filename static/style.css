@@ -56,31 +56,51 @@ body {
     position: absolute;
     display: none;
     z-index: 99999;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 5px;
+
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+
+    padding: 8px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
 }
 
 .translate-popup button {
-    background: transparent;
+    background: #2563eb;
     color: white;
+
     border: none;
+    border-radius: 8px;
+
     cursor: pointer;
-    padding: 6px 10px;
+    padding: 8px 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.translate-popup button:hover {
+    background: #1d4ed8;
 }
 
 .translation-result {
     position: absolute;
     display: none;
     z-index: 99999;
-    background: #111827;
-    color: white;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 12px;
+
+    background: #ffffff;
+    color: #111827;
+
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+
+    padding: 14px;
     max-width: 350px;
-    line-height: 1.5;
+
+    line-height: 1.6;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
 }
 
 /* ==================================
@@ -91,42 +111,53 @@ body {
     position: absolute;
     display: none;
     z-index: 999999999;
-    color: rgb(0, 0, 0);
-    background: #111827;
-    border: 1px solid #334155;
-    border-radius: 10px;
+
+    background: #ffffff;
+    color: #111827;
+
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
 
     padding: 10px;
+    min-width: 260px;
 
-    min-width: 260px;   /* IMPORTANT */
-
-    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
 }
 
 #translatePopup select {
-    background: #1e293b;
-    color: rgb(0, 0, 0);
-    border: 1px solid #334155;
-    border-radius: 6px;
+    background: #ffffff;
+    color: #111827;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
     padding: 6px 10px;
     min-width: 120px;
 }
 
 #translatePopup button {
     background: #2563eb;
-    color: rgb(0, 0, 0);
+    color: white;
+
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+
     padding: 6px 12px;
     cursor: pointer;
+    font-weight: 500;
 }
+
+#translatePopup button:hover {
+    background: #1d4ed8;
+}
+
 
 #translationResult {
     position: absolute;
     display: none;
     z-index: 999999;
     max-width: 400px;
-    background: #0f172a;
+    background: #323742;
     color: white;
     border: 1px solid #334155;
     border-radius: 10px;

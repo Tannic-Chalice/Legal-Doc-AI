@@ -191,6 +191,7 @@ def classify():
             "was_translated":   was_translated,
             "label":            prediction["label"],
             "confidence":       round(prediction["confidence"] * 100, 1),
+            "plain_summary":    prediction.get("plain_summary",""),
             "all_scores":       {k: round(v * 100, 1) for k, v in prediction["all_scores"].items()},
             "top_words":        explanation["top_words"][:15],
             "highlighted_html": explanation["highlighted_html"],

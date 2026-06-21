@@ -281,7 +281,30 @@ def _search(query_vectors: np.ndarray, top_k: int) -> Tuple[np.ndarray, np.ndarr
     scores, indices = idx.search(query_vectors.astype("float32"), k)
     return scores, indices
 
+def _plain_summary(
+    strength,
+    precedents,
+    overruled_flags
+):
+    upheld = sum(
+        1 for p in precedents
+        if p["status"] == "UPHELD"
+    )
 
+    overruled = len(overruled_flags)
+
+    return (
+        f"{len(precedents)} relevant precedents were identified. "
+        f"{upheld} remain valid and "
+        f"{overruled} have been overruled. "
+        f"The document received a precedent strength score of "
+        f"{strength}%. "
+        f"{'Review overruled authorities before relying on them.'
+           if overruled
+           else 'The cited authorities generally support the arguments presented.'}"
+    )
+    
+    
 # ─── Main entry point ─────────────────────────────────────────────────────────
 def search_precedents(text: str, top_k: int = 5) -> Dict[str, Any]:
     """
@@ -361,12 +384,18 @@ def search_precedents(text: str, top_k: int = 5) -> Dict[str, Any]:
     else:
         summary = "🔴 Weak precedent base. Consider finding stronger case law."
 
+    plain_summary = _plain_summary(
+    strength,
+    precedents,
+    overruled_flags
+)
+    
     return {
         "argument_count":  len(arguments),
         "precedents":      precedents,
         "overruled_flags": overruled_flags,
         "strength_score":  strength,
-        "summary":         summary,
+        "summary":         summary, "plain_summary": plain_summary,
     }
 
 
