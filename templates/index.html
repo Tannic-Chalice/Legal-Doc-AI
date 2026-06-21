@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LexAI — Legal Intelligence Suite</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='modules.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div id="translatePopup" class="translate-popup">
+    <button id="translateSelectedBtn">
+        🌐 Translate Selection
+    </button>
+</div>
+
+<div id="translationResult" class="translation-result"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" role="navigation">
+  <a class="logo" href="/"><span class="logo-icon">⚖</span><span class="logo-text">Lex<em>AI</em></span></a>
+  <ul class="nav-links">
+    <li><a href="#classify-tab" data-tab="classify">Classify</a></li>
+    <li><a href="#triage-tab"   data-tab="triage">Notice Triage</a></li>
+    <li><a href="#contract-tab" data-tab="contract">Contract Risk</a></li>
+    <li><a href="#radar-tab"    data-tab="radar">Precedent Radar</a></li>
+  </ul>
+  <div class="translate-wrapper">
+    <span class="translate-label">🌐 Translate</span>
+    <div id="google_translate_element"></div>
+</div>
+  <button class="btn-ghost" id="themeToggle" aria-label="Toggle theme">☀</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero-badge"><span class="dot pulse"></span> AI-powered · Multilingual · Explainable</div>
+  <h1 class="hero-title">Legal Intelligence<br/><span class="gradient-text">Classification</span></h1>
+  <p class="hero-sub">
+    From document type to <em>actionable intelligence</em> — triage notices, score contract risk,
+    and surface overruled precedents before they cost you.
+  </p>
+  <div class="hero-pills">
+    <span class="pill pill-red">🚨 Notice Triage</span>
+    <span class="pill pill-blue">📋 Contract Risk</span>
+    <span class="pill pill-purple">🔍 Precedent Radar</span>
+    <span class="pill pill-gold">🤖 Explainable AI</span>
+  </div>
+</header>
+
+<!-- ─── MODULE TABS ─── -->
+<main class="container">
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="classify"  role="tab">⚖ Classify</button>
+    <button class="tab-btn"        data-tab="triage"    role="tab">🚨 Notice Triage <span class="tab-badge">B2C</span></button>
+    <button class="tab-btn"        data-tab="contract"  role="tab">📋 Contract Risk <span class="tab-badge">B2B</span></button>
+    <button class="tab-btn"        data-tab="radar"     role="tab">🔍 Precedent Radar <span class="tab-badge">Litigation</span></button>
+  </div>
+
+  <!-- ══════════ TAB: CLASSIFY (original) ══════════ -->
+  <div class="tab-panel active" id="classify-tab">
+    <div class="card-grid">
+      <section class="card upload-card">
+        <h2 class="card-title"><span class="card-icon">📁</span> Upload Document</h2>
+        <div id="dropZone" class="drop-zone" role="button" tabindex="0">
+          <div class="drop-icon">📄</div>
+          <p class="drop-text">Drag & drop PDF or TXT here</p>
+          <p class="drop-sub">or <label for="fileInput" class="link-label">choose a file</label></p>
+          <input id="fileInput" type="file" accept=".pdf,.txt" hidden/>
+          <div id="fileInfo" class="file-info hidden"></div>
+        </div>
+        <div class="or-divider"><span>or type / paste text</span></div>
+        <div class="textarea-wrap">
+          <textarea id="textInput" class="text-area" placeholder="Paste legal document text here…" rows="7"></textarea>
+          <span id="charCount" class="char-count">0 chars</span>
+        </div>
+        <div class="sample-bar">
+          <span class="sample-label">Try sample:</span>
+          <button class="btn-sample" data-type="criminal">Criminal</button>
+          <button class="btn-sample" data-type="civil">Civil</button>
+          <button class="btn-sample" data-type="corporate">Corporate</button>
+          <button class="btn-sample" data-type="constitutional">Constitutional</button>
+          <button class="btn-sample" data-type="family">Family Law</button>
+        </div>
+        <button id="classifyBtn" class="btn-primary" disabled>
+          <span class="btn-text">Classify Document</span><span class="btn-icon">→</span>
+        </button>
+      </section>
+      <aside class="sidebar">
+        <div class="card features-card">
+          <h3 class="card-title"><span class="card-icon">✨</span> Features</h3>
+          <ul class="feature-list">
+            <li><span class="feat-dot feat-green"></span> Multilingual (EN + 7 Indian languages)</li>
+            <li><span class="feat-dot feat-blue"></span> Auto language detection</li>
+            <li><span class="feat-dot feat-purple"></span> Neural translation</li>
+            <li><span class="feat-dot feat-gold"></span> BERT-based classification</li>
+            <li><span class="feat-dot feat-red"></span> LIME explainability</li>
+            <li><span class="feat-dot feat-teal"></span> Confidence scoring</li>
+            <li><span class="feat-dot feat-blue"></span> PDF report download</li>
+          </ul>
+        </div>
+        <div class="card history-card" id="history-section">
+          <h3 class="card-title">
+            <span class="card-icon">🕒</span> Recent Predictions
+            {% if history %}<button class="btn-tiny" id="clearHistoryBtn">Clear</button>{% endif %}
+          </h3>
+          <div class="history-list" id="historyList">
+            {% if history %}
+              {% for entry in history %}
+              <div class="history-entry" data-label="{{ entry.label }}">
+                <span class="hist-label hist-{{ entry.label|lower|replace(' ','-') }}">{{ entry.label }}</span>
+                <span class="hist-file">{{ entry.file_name|truncate(22) }}</span>
+                <span class="hist-conf">{{ entry.confidence }}%</span>
+                <span class="hist-time">{{ entry.timestamp }}</span>
+              </div>
+              {% endfor %}
+            {% else %}
+              <p class="empty-history">No predictions yet</p>
+            {% endif %}
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loader-box">
+          <div class="spinner-ring"></div>
+          <p class="loader-text" id="loaderText">Analysing document…</p>
+          <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+          <ul class="loader-steps" id="loaderSteps">
+            <li class="step">🔍 Extracting text</li><li class="step">🌐 Detecting language</li>
+            <li class="step">🔄 Translating</li><li class="step">🤖 Running classifier</li>
+            <li class="step">💡 Generating explanation</li>
+          </ul>
+        </div>
+      </div>
+      <div id="resultCards" class="result-cards hidden">
+        <div class="result-row">
+          <div class="card verdict-card" id="verdictCard">
+            <div class="verdict-label" id="verdictLabel">—</div>
+            <div class="verdict-conf-wrap"><span class="verdict-conf-pct" id="verdictConf">—</span><span class="verdict-conf-txt">confidence</span></div>
+            <div class="verdict-meta" id="verdictMeta"></div>
+          </div>
+          <div class="card scores-card">
+            <h3 class="card-title"><span class="card-icon">📊</span> Category Scores</h3>
+            <div id="scoresContainer" class="scores-container"></div>
+          </div>
+        </div>
+        <div class="card text-card">
+          <h3 class="card-title"><span class="card-icon">📝</span> Document with Highlights <span class="legend"><span class="leg-pos">■ Supports</span><span class="leg-neg">■ Opposes</span></span></h3>
+          <div id="highlightedText" class="highlighted-text"></div>
+        </div>
+        <div class="card explain-card">
+          <h3 class="card-title"><span class="card-icon">🧠</span> LIME Explanation — Top Contributing Words</h3>
+          <div id="explanationChart" class="explanation-chart"></div>
+        </div>
+        <div class="result-row">
+          <div class="card lang-card"><h3 class="card-title"><span class="card-icon">🌐</span> Language Info</h3><div id="langInfo" class="lang-info"></div></div>
+          <div class="card action-card">
+            <h3 class="card-title"><span class="card-icon">⬇</span> Actions</h3>
+            <button class="btn-primary btn-full" id="downloadReportBtn">📥 Download PDF Report</button>
+            <button class="btn-ghost btn-full mt-8" id="classifyAnotherBtn">🔄 Classify Another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ TAB: NOTICE TRIAGE ══════════ -->
+  <div class="tab-panel" id="triage-tab">
+    <div class="module-hero triage-hero">
+      <h2>🚨 Notice Triage <span class="module-tag">B2C</span></h2>
+      <p>Paste a legal notice or summons. Get plain-English action items, deadlines, and a severity score — so everyday citizens know exactly what to do next.</p>
+    </div>
+    <div class="card-grid">
+      <section class="card upload-card">
+        <h2 class="card-title"><span class="card-icon">📄</span> Paste Legal Notice</h2>
+        <div class="textarea-wrap">
+          <textarea id="triageInput" class="text-area" placeholder="Paste your legal notice, summons, court order, or demand letter here…&#10;&#10;Supports English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi." rows="10"></textarea>
+          <span id="triageCharCount" class="char-count">0 chars</span>
+        </div>
+        <div class="sample-bar">
+          <span class="sample-label">Sample:</span>
+          <button class="btn-sample" data-triage="cheque">Cheque Bounce</button>
+          <button class="btn-sample" data-triage="eviction">Eviction Notice</button>
+          <button class="btn-sample" data-triage="tax">Tax Demand</button>
+        </div>
+        <button id="triageBtn" class="btn-primary btn-triage" disabled>
+          <span class="btn-text">🚨 Analyse Notice</span><span class="btn-icon">→</span>
+        </button>
+      </section>
+      <aside class="sidebar">
+        <div class="card features-card">
+          <h3 class="card-title"><span class="card-icon">🎯</span> What You Get</h3>
+          <ul class="feature-list">
+            <li><span class="feat-dot feat-red"></span> Severity score (1–10) with colour tier</li>
+            <li><span class="feat-dot feat-gold"></span> The Demand — what they're asking for</li>
+            <li><span class="feat-dot feat-blue"></span> The Deadline — when you must respond</li>
+            <li><span class="feat-dot feat-purple"></span> Plain English plain summary</li>
+            <li><span class="feat-dot feat-teal"></span> Step-by-step action checklist</li>
+            <li><span class="feat-dot feat-red"></span> Red flag warnings</li>
+            <li><span class="feat-dot feat-green"></span> Named entities (amounts, sections)</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <!-- Triage Result -->
+    <section id="triageResult" class="module-result hidden">
+      <div id="triageLoader" class="module-loader hidden"><div class="spinner-ring"></div><p>Analysing notice…</p></div>
+      <div id="triageCards" class="hidden">
+        <!-- Severity Banner -->
+        <div class="severity-banner" id="severityBanner">
+          <div class="sev-score-wrap">
+            <div class="sev-score" id="sevScore">—</div>
+            <div class="sev-label" id="sevLabel">—</div>
+          </div>
+          <div class="sev-details">
+            <div class="sev-detail"><span class="sev-key">📋 THE DEMAND</span><span class="sev-val" id="sevDemand">—</span></div>
+            <div class="sev-detail"><span class="sev-key">⏰ THE DEADLINE</span><span class="sev-val" id="sevDeadline">—</span></div>
+          </div>
+        </div>
+        <!-- Plain Summary + Actions -->
+        <div class="result-row">
+          <div class="card module-card">
+            <h3 class="card-title"><span class="card-icon">📢</span> Plain English Summary</h3>
+            <p id="plainSummary" class="module-text"></p>
+            <div id="redFlags" class="red-flags"></div>
+          </div>
+          <div class="card module-card">
+            <h3 class="card-title"><span class="card-icon">✅</span> Your Action Checklist</h3>
+            <ul id="actionItems" class="action-list"></ul>
+          </div>
+        </div>
+        <!-- Entities -->
+        <div class="card module-card">
+          <h3 class="card-title"><span class="card-icon">🔎</span> Extracted Entities</h3>
+          <div id="entitiesGrid" class="entities-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ TAB: CONTRACT RISK ══════════ -->
+  <div class="tab-panel" id="contract-tab">
+    <div class="module-hero contract-hero">
+      <h2>📋 Contract Risk Scorer <span class="module-tag">B2B</span></h2>
+      <p>Paste a business contract. LexAI scans every clause for predatory liabilities, asymmetric terms, and hidden traps — before you sign.</p>
+    </div>
+    <div class="card-grid">
+      <section class="card upload-card">
+        <h2 class="card-title"><span class="card-icon">📄</span> Paste Contract Text</h2>
+        <div class="textarea-wrap">
+          <textarea id="contractInput" class="text-area" placeholder="Paste your business contract, NDA, employment agreement, or any legal document here…&#10;&#10;LexAI will analyse each clause independently." rows="10"></textarea>
+          <span id="contractCharCount" class="char-count">0 chars</span>
+        </div>
+        <div class="sample-bar">
+          <span class="sample-label">Sample:</span>
+          <button class="btn-sample" data-contract="nda">NDA Clause</button>
+          <button class="btn-sample" data-contract="employment">Employment</button>
+          <button class="btn-sample" data-contract="saas">SaaS Agreement</button>
+        </div>
+        <button id="contractBtn" class="btn-primary btn-contract" disabled>
+          <span class="btn-text">📋 Score Contract Risk</span><span class="btn-icon">→</span>
+        </button>
+      </section>
+      <aside class="sidebar">
+        <div class="card features-card">
+          <h3 class="card-title"><span class="card-icon">🎯</span> Risk Tiers</h3>
+          <ul class="feature-list">
+            <li><span class="feat-dot" style="background:#ff3b3b"></span> CRITICAL — Do not sign</li>
+            <li><span class="feat-dot" style="background:#ff8c00"></span> HIGH RISK — Negotiate first</li>
+            <li><span class="feat-dot" style="background:#f0c040"></span> MODERATE — Review carefully</li>
+            <li><span class="feat-dot" style="background:#44d4a0"></span> STANDARD — Routine clause</li>
+          </ul>
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border)">
+            <p style="color:var(--text-3);font-size:0.82rem;line-height:1.5">Powered by clause-level NLP with LIME explainability. Identifies asymmetry, unlimited liability, broad IP assignment, and more.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <!-- Contract Risk Result -->
+    <section id="contractResult" class="module-result hidden">
+      <div id="contractLoader" class="module-loader hidden"><div class="spinner-ring"></div><p>Analysing contract clauses…</p></div>
+      <div id="contractCards" class="hidden">
+        <!-- Overall Score -->
+        <div class="risk-meter-card card">
+          <div class="risk-meter-left">
+            <div class="risk-needle-wrap">
+              <svg class="risk-gauge" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%"   stop-color="#44d4a0"/>
+                    <stop offset="40%"  stop-color="#f0c040"/>
+                    <stop offset="70%"  stop-color="#ff8c00"/>
+                    <stop offset="100%" stop-color="#ff3b3b"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="18"/>
+                <line id="gaugeNeedle" x1="100" y1="100" x2="100" y2="30" stroke="white" stroke-width="3" stroke-linecap="round" transform="rotate(0, 100, 100)"/>
+                <circle cx="100" cy="100" r="6" fill="white"/>
+              </svg>
+              <div class="risk-score-display" id="riskScoreDisplay">0</div>
+            </div>
+          </div>
+          <div class="risk-meter-right">
+            <div class="risk-verdict" id="riskVerdict">Analysing…</div>
+            <div class="risk-stats" id="riskStats"></div>
+          </div>
+        </div>
+        <!-- Asymmetry Flags -->
+        <div class="card module-card" id="asymmetryCard" style="display:none">
+          <h3 class="card-title"><span class="card-icon">⚠️</span> Asymmetry & Predatory Patterns</h3>
+          <div id="asymmetryList" class="asymmetry-list"></div>
+        </div>
+        <!-- Clause-level breakdown -->
+        <div class="card module-card">
+          <h3 class="card-title"><span class="card-icon">📑</span> Clause-Level Breakdown</h3>
+          <div id="clauseList" class="clause-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ TAB: PRECEDENT RADAR ══════════ -->
+  <div class="tab-panel" id="radar-tab">
+    <div class="module-hero radar-hero">
+      <h2>🔍 Precedent Radar <span class="module-tag">Litigation</span></h2>
+      <p>Submit your legal arguments or pleadings. The AI embeds them and cross-references against a Supreme Court precedent database — flagging overruled or weak case law before it embarrasses you in court.</p>
+    </div>
+    <div class="card-grid">
+      <section class="card upload-card">
+        <h2 class="card-title"><span class="card-icon">⚖</span> Paste Legal Arguments</h2>
+        <div class="textarea-wrap">
+          <textarea id="radarInput" class="text-area" placeholder="Paste your petition, pleading, written submissions, or legal arguments here…&#10;&#10;The AI will extract individual arguments and find matching precedents for each." rows="10"></textarea>
+          <span id="radarCharCount" class="char-count">0 chars</span>
+        </div>
+        <div class="sample-bar">
+          <span class="sample-label">Sample:</span>
+          <button class="btn-sample" data-radar="bail">Bail Application</button>
+          <button class="btn-sample" data-radar="writ">Writ Petition</button>
+          <button class="btn-sample" data-radar="contract_dispute">Contract Dispute</button>
+        </div>
+        <button id="radarBtn" class="btn-primary btn-radar" disabled>
+          <span class="btn-text">🔍 Search Precedents</span><span class="btn-icon">→</span>
+        </button>
+      </section>
+      <aside class="sidebar">
+        <div class="card features-card">
+          <h3 class="card-title"><span class="card-icon">⚡</span> How It Works</h3>
+          <ol class="how-list">
+            <li>Arguments extracted from your text using NLP</li>
+            <li>Each argument encoded as a dense vector</li>
+            <li>FAISS vector search against precedent DB</li>
+            <li>Overruled cases flagged with replacement</li>
+            <li>Argument strength score computed</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+    <!-- Precedent Result -->
+    <section id="radarResult" class="module-result hidden">
+      <div id="radarLoader" class="module-loader hidden"><div class="spinner-ring"></div><p>Searching precedent database…</p></div>
+      <div id="radarCards" class="hidden">
+        <!-- Strength Score -->
+        <div class="strength-banner" id="strengthBanner">
+          <div class="str-score-wrap">
+            <div class="str-score" id="strScore">—</div>
+            <div class="str-label">Argument Strength</div>
+          </div>
+          <div class="str-summary" id="strSummary"></div>
+        </div>
+        <!-- Overruled Warnings -->
+        <div id="overruledSection" class="card module-card" style="display:none">
+          <h3 class="card-title card-title-danger"><span class="card-icon">🚫</span> Overruled Precedent Warnings</h3>
+          <div id="overruledList" class="overruled-list"></div>
+        </div>
+        <!-- Precedent matches -->
+        <div class="card module-card">
+          <h3 class="card-title"><span class="card-icon">📚</span> Relevant Precedents</h3>
+          <div id="precedentList" class="precedent-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+        {
+            pageLanguage: 'en',
+            includedLanguages: 'hi,kn,ta,te,ml,mr,bn,gu,en',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        },
+        'google_translate_element'
+    );
+}
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='modules.js') }}"></script>
+
+</main><!-- /container -->
+

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "P001",
+    "citation": "Kesavananda Bharati v. State of Kerala (1973) 4 SCC 225",
+    "ratio": "Parliament cannot amend the Constitution so as to destroy its basic structure. Fundamental rights form part of the basic structure.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 1973,
+    "tags": [
+      "constitutional amendment",
+      "basic structure doctrine",
+      "parliament power",
+      "fundamental rights",
+      "judicial review"
+    ]
+  },
+  {
+    "id": "P002",
+    "citation": "Maneka Gandhi v. Union of India (1978) 1 SCC 248",
+    "ratio": "The right to life under Article 21 includes the right to live with human dignity. Procedure must be fair, just and reasonable.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 1978,
+    "tags": [
+      "article 21",
+      "right to life",
+      "due process",
+      "natural justice",
+      "personal liberty",
+      "passport"
+    ]
+  },
+  {
+    "id": "P003",
+    "citation": "A.K. Gopalan v. State of Madras AIR 1950 SC 27",
+    "ratio": "[OVERRULED] Held that Articles 19, 21, 22 operate independently. Subsequently overruled \u2014 fundamental rights are interrelated.",
+    "status": "OVERRULED",
+    "overruled_by": "Maneka Gandhi v. Union of India (1978)",
+    "court": "Supreme Court of India",
+    "year": 1950,
+    "tags": [
+      "article 21",
+      "article 19",
+      "preventive detention",
+      "personal liberty"
+    ]
+  },
+  {
+    "id": "P004",
+    "citation": "K.S. Puttaswamy v. Union of India (2017) 10 SCC 1",
+    "ratio": "Right to privacy is a fundamental right under Article 21. Any invasion must satisfy the triple test: legality, necessity, proportionality.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2017,
+    "tags": [
+      "privacy",
+      "aadhaar",
+      "article 21",
+      "data protection",
+      "surveillance",
+      "proportionality test"
+    ]
+  },
+  {
+    "id": "P005",
+    "citation": "Arnesh Kumar v. State of Bihar (2014) 8 SCC 273",
+    "ratio": "Police should not arrest accused routinely in Section 498A cases. Magistrates must apply mind before authorising detention.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2014,
+    "tags": [
+      "arrest",
+      "section 498a",
+      "cruelty",
+      "anticipatory bail",
+      "domestic violence",
+      "ipc 498a"
+    ]
+  },
+  {
+    "id": "P006",
+    "citation": "Satendra Kumar Antil v. CBI (2022) 10 SCC 51",
+    "ratio": "Bail is the rule, jail is the exception. Courts must consider personal liberty seriously when deciding bail.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2022,
+    "tags": [
+      "bail",
+      "personal liberty",
+      "custody",
+      "undertrials",
+      "default bail",
+      "article 21"
+    ]
+  },
+  {
+    "id": "P007",
+    "citation": "Lalita Kumari v. Government of Uttar Pradesh (2014) 2 SCC 1",
+    "ratio": "Registration of FIR is mandatory if the information discloses a cognizable offence. Police cannot conduct preliminary inquiry before FIR.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2014,
+    "tags": [
+      "fir",
+      "cognizable offence",
+      "police",
+      "crpc section 154",
+      "mandatory registration"
+    ]
+  },
+  {
+    "id": "P008",
+    "citation": "Satyabrata Ghose v. Mugneeram Bangur & Co AIR 1954 SC 44",
+    "ratio": "The doctrine of frustration applies where performance becomes radically different from what was undertaken. Section 56 ICA is exhaustive.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 1954,
+    "tags": [
+      "frustration of contract",
+      "force majeure",
+      "section 56",
+      "impossibility",
+      "discharge of contract"
+    ]
+  },
+  {
+    "id": "P009",
+    "citation": "Fateh Chand v. Balkishan Das AIR 1963 SC 1405",
+    "ratio": "Section 74 of the Indian Contract Act provides for reasonable compensation, not a penalty. Courts will assess actual damage.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 1963,
+    "tags": [
+      "liquidated damages",
+      "penalty",
+      "section 74",
+      "breach of contract",
+      "compensation",
+      "earnest money"
+    ]
+  },
+  {
+    "id": "P010",
+    "citation": "Shayara Bano v. Union of India (2017) 9 SCC 1",
+    "ratio": "Triple talaq (talaq-e-biddat) is unconstitutional being manifestly arbitrary and violative of Article 14.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2017,
+    "tags": [
+      "triple talaq",
+      "muslim personal law",
+      "article 14",
+      "marriage",
+      "divorce",
+      "gender equality"
+    ]
+  },
+  {
+    "id": "P011",
+    "citation": "Tata Consultancy Services v. Cyrus Mistry (2021) 9 SCC 1",
+    "ratio": "Board has power to remove Managing Director. Oppression requires a course of conduct which departs from standards of fair dealing.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2021,
+    "tags": [
+      "board of directors",
+      "oppression",
+      "mismanagement",
+      "companies act",
+      "nclt",
+      "corporate governance",
+      "removal of director"
+    ]
+  },
+  {
+    "id": "P012",
+    "citation": "Swiss Ribbons Pvt. Ltd. v. Union of India (2019) 4 SCC 17",
+    "ratio": "The IBC is a beneficial legislation. The object is resolution, not recovery. Financial creditors and operational creditors can be classified differently.",
+    "status": "UPHELD",
+    "overruled_by": "",
+    "court": "Supreme Court of India",
+    "year": 2019,
+    "tags": [
+      "ibc",
+      "insolvency",
+      "nclt",
+      "resolution",
+      "financial creditor",
+      "operational creditor",
+      "corporate insolvency"
+    ]
+  }
+]
